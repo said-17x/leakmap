@@ -27,7 +27,7 @@ export const sql = (extra = '', { rows = true } = {}) => `
     create table countries (code text primary key, name text);
     create view client_list as select id, company_id, name, phone from clients;
 
-    ${!rows ? "" : `insert into auth.users values ('${ids.ana}'), ('${ids.rui}'), ('${ids.bea}');
+    ${!rows ? "" : `insert into auth.users (id) values ('${ids.ana}'), ('${ids.rui}'), ('${ids.bea}');
     insert into companies values ('${ids.lua}', 'Salão Lua'), ('${ids.sol}', 'Barbearia Sol');
     insert into company_members values ('${ids.lua}', '${ids.ana}', 'owner'), ('${ids.lua}', '${ids.bea}', 'staff'), ('${ids.sol}', '${ids.rui}', 'owner');
     insert into services (company_id, name, price) select id, 'Corte', 300 from companies;

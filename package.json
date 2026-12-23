@@ -1,0 +1,44 @@
+{
+  "name": "leakmap",
+  "version": "0.1.0",
+  "description": "See which customers can reach each other's data in your Supabase or Postgres app. Tests every table and function, then undoes everything.",
+  "license": "MIT",
+  "author": "Mohamad Said Sazid",
+  "type": "module",
+  "bin": {
+    "leakmap": "bin/leakmap.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/said-17x/leakmap.git"
+  },
+  "homepage": "https://said-17x.github.io/leakmap/",
+  "keywords": [
+    "supabase",
+    "postgres",
+    "rls",
+    "row-level-security",
+    "multi-tenant",
+    "security",
+    "testing",
+    "cli"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node test/demo.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>leakmap: can one customer see another customer's data?</title>
+<meta name="description" content="leakmap tries to cross the line between customers in your Supabase database, and draws a map of what got through.">
+<meta property="og:title" content="Can one customer see another customer's data?">
+<meta property="og:description" content="leakmap tries every table and function in your Supabase database, then draws a map of what got through.">
+<meta property="og:image" content="https://said-17x.github.io/leakmap/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z' fill='%23d9290f'/></svg>">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1720);--ink:light-dark(#0c2230,#e8f1f5);--soft:light-dark(#4d636d,#9db1ba);--leak:light-dark(#d9290f,#ff6b4d);--head:light-dark(#0b5a7a,#0d3a4e);--line:light-dark(#cfdde3,#24404e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
+header{background:var(--head);color:#fff;padding:clamp(48px,9vw,112px) max(5vw,20px) clamp(120px,18vw,220px)}
+header>*,main,footer>*{max-width:1080px;margin-inline:auto}
+h1{font-size:clamp(38px,7vw,80px);line-height:1;letter-spacing:-.03em;margin-block:0 24px;text-wrap:balance}
+header p{font-size:clamp(18px,2.2vw,22px);margin-block:0 28px;padding-right:max(0px,calc(100% - 38em))}
+.run{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+code{font:16px/1.5 ui-monospace,Consolas,monospace}
+.run code{background:#06222f;padding:12px 18px;border-radius:6px;overflow-wrap:anywhere}
+button{font:600 16px system-ui,sans-serif;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#fff;color:#0c2230;cursor:pointer}
+button:hover{background:#dcebf1}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px}
+main{padding:0 max(5vw,20px) 64px;box-sizing:content-box}
+.shot{display:block;margin-top:clamp(-150px,-12vw,-80px);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.cap{color:var(--soft);font-size:16px;margin:12px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px 48px;margin-top:64px}
+h2{font-size:25px;line-height:1.2;margin:0 0 8px}
+.cols p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+footer{padding:28px max(5vw,20px);border-top:1px solid var(--line)}
+footer p{margin-block:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Can one customer see another customer's data?</h1>
+  <p>leakmap signs in to your Supabase database as people who shouldn't have access, tries every table and function, and draws a map of what got through.</p>
+  <div class="run"><code id="cmd">npx github:said-17x/leakmap --html map.html</code><button type="button" id="copy">Copy</button></div>
+</header>
+<main>
+  <a class="shot" href="example.html"><img src="preview.png" width="1280" height="800" alt="Example map. Tables run down the side, with read, add, change and delete for a stranger and for another customer. Red drops mark what got out."></a>
+  <p class="cap">A made-up salon app with holes left in on purpose. <a href="example.html">Open the full map</a></p>
+  <div class="cols">
+    <section><h2>It tries the doors</h2><p>Reading the rules isn't enough. leakmap signs in and really tries to read, add, change and delete another customer's rows.</p></section>
+    <section><h2>Functions too</h2><p>Every table can be locked while one function walks around the rules. Those are tested the same way.</p></section>
+    <section><h2>Nothing is kept</h2><p>It all happens in one transaction that is undone at the end. Use a local or test database, never your live one.</p></section>
+  </div>
+</main>
+<footer><p><a href="https://github.com/said-17x/leakmap">Read the guide on GitHub</a><span>Free and open source, MIT licence</span><span>By <a href="https://github.com/said-17x">Mohamad Said Sazid</a></span></p></footer>
+<script>
+const button = document.getElementById('copy');
+button.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('cmd').textContent);
+    button.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren(document.getElementById('cmd'));
+    button.textContent = 'Press Ctrl+C';
+  }
+  setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+});
+</script>
+</body>
+</html>
